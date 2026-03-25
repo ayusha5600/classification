@@ -1,0 +1,13 @@
+# ===== Preprocessing =====
+
+# Fill missing numeric values
+df = df.fillna(df.mean())
+
+# Encode categorical columns
+for col in df.select_dtypes(include='object').columns:
+    le = LabelEncoder()
+    df[col] = le.fit_transform(df[col])
+
+# Assume last column is target
+X = df.iloc[:, :-1]
+y = df.iloc[:, -1]

@@ -1,0 +1,7 @@
+# ===== 1. Load Dataset =====
+dataset_path = "dataset_014.csv"
+df = pd.read_csv(dataset_path)
+
+print("Dataset loaded successfully!")
+print(df.head())
+print(df.info())
